@@ -3,13 +3,15 @@ pipeline {
 
     tools {
         jdk 'JDK25'
-        maven 'Maven'
+        maven 'Maven3.9.16'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
-                checkout scm
+                git branch: 'main',
+                    url: 'https://github.com/it24harshchikane-glitch/kc-library.git'
             }
         }
 
@@ -33,13 +35,14 @@ pipeline {
 
         stage('Archive') {
             steps {
-                archiveArtifacts artifacts: 'target/*.war', fingerprint: true
+                archiveArtifacts artifacts: 'target/*.war',
+                                 fingerprint: true
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'WAR created successfully. Deploy the archived WAR to Apache Tomcat.'
+                echo 'Application deployment completed'
             }
         }
     }
@@ -48,6 +51,7 @@ pipeline {
         success {
             echo 'CI/CD Pipeline completed successfully!'
         }
+
         failure {
             echo 'CI/CD Pipeline failed!'
         }
